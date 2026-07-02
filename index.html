@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Local SEO &amp; Reputation Intelligence — Multi-Location Operator Dashboard</title>
+<meta name="description" content="Multi-location Google Business Profile audit, local SEO scoring, competitor benchmarking and review-sentiment intelligence for a 10-branch hospital network." />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">L</div>
+      <h1>Growth OS <span class="sub">Local SEO &amp; Reputation Intelligence</span></h1>
+    </div>
+    <div class="topbar-controls">
+      <span class="chip mono"><span class="live-dot"></span>Live · synthetic dataset</span>
+      <select>
+        <option>Apollo Hospitals — All Branches</option>
+        <option>North Zone</option>
+        <option>South Zone</option>
+        <option>West Zone</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- HERO: interactive branch map -->
+  <section class="hero">
+    <div class="hero-title">10 Branches, One Local SEO Score</div>
+    <div class="hero-sub">Circle size and color reflect each branch's composite Local SEO score. Click a pin or a branch in the ranking to fly there.</div>
+    <div class="hero-layout">
+      <div id="branchMap"></div>
+      <div class="legend">
+        <h4>Score legend</h4>
+        <div class="legend-row"><span class="legend-dot" style="background:#2DD4BF"></span>80–100 · Strong</div>
+        <div class="legend-row"><span class="legend-dot" style="background:#F5A623"></span>60–79 · Needs work</div>
+        <div class="legend-row"><span class="legend-dot" style="background:#FB7185"></span>Below 60 · At risk</div>
+        <h4 style="margin-top:14px">Branch ranking</h4>
+        <div class="branch-rank-list" id="branchRankList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPIs -->
+  <div class="section-head">
+    <h2>Network Overview</h2>
+    <span class="desc">Aggregated across all branches</span>
+  </div>
+  <div class="kpi-grid" id="kpiGrid"></div>
+
+  <!-- Competitor + complaints -->
+  <div class="section-head">
+    <h2>Competitor Benchmark &amp; Reputation</h2>
+    <span class="desc">Apollo vs. Fortis, Max, Medanta, Manipal — and what patients complain about</span>
+  </div>
+  <div class="panel-grid">
+    <div class="panel">
+      <h3>Average Rating vs. Competitors</h3>
+      <div id="competitorChart"></div>
+    </div>
+    <div class="panel">
+      <h3>Patient Complaints by Category</h3>
+      <div id="complaintChart"></div>
+    </div>
+  </div>
+
+  <!-- Insight feed -->
+  <div class="section-head">
+    <h2>Insight Feed</h2>
+    <span class="desc">Auto-generated findings from the live dataset</span>
+  </div>
+  <div class="panel">
+    <div class="insight-feed" id="insightFeed"></div>
+  </div>
+
+  <!-- GBP audit table -->
+  <div class="section-head">
+    <h2>Google Business Profile Audit</h2>
+    <span class="desc">Sorted by Local SEO score, lowest first</span>
+  </div>
+  <div class="panel">
+    <table class="audit-table">
+      <thead>
+        <tr>
+          <th>Branch</th>
+          <th>Score</th>
+          <th>Rating</th>
+          <th>Reviews</th>
+          <th>Map Pack</th>
+          <th>Flags</th>
+        </tr>
+      </thead>
+      <tbody id="auditTableBody"></tbody>
+    </table>
+  </div>
+
+  <!-- Ask the data -->
+  <div class="ask-panel">
+    <h3>Ask the Data</h3>
+    <div class="desc">Rule-based query engine over the live dataset — not a hosted LLM. See README for why.</div>
+    <div class="ask-samples">
+      <button class="chip">Which branch has the worst GBP audit?</button>
+      <button class="chip">What are patients complaining about?</button>
+      <button class="chip">How does Apollo compare to Fortis?</button>
+      <button class="chip">Which branch needs the most photos?</button>
+    </div>
+    <div class="ask-input-row">
+      <input id="askInput" type="text" placeholder="Ask about a branch, ratings, complaints, or a competitor…" />
+      <button class="submit" id="askSubmit">Ask</button>
+    </div>
+    <div class="ask-answer" id="askAnswer">
+      <div class="q"></div>
+      <div class="a"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span>Multi-Location Local SEO &amp; Reputation Intelligence Platform — portfolio project, synthetic data</span>
+    <span>Built with Leaflet.js · Plotly.js · vanilla JS · no backend required</span>
+  </footer>
+
+</div>
+
+<script src="data.js"></script>
+<script src="insights.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
